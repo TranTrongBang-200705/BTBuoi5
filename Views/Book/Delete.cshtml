@@ -1,0 +1,75 @@
+﻿@model BTBuoi5.Models.Book
+
+@{
+    ViewData["Title"] = "Xóa sách";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">@ViewData["Title"]</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i> Bạn có chắc chắn muốn xóa sách này?
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-5 text-center">
+                            @if (!string.IsNullOrEmpty(Model.Image))
+                            {
+                                <img src="~/Content/ImageBooks/@Model.Image" class="img-fluid rounded" alt="@Model.Title" style="max-height: 200px; object-fit: contain;">
+                            }
+                            else
+                            {
+                                <img src="~/Content/ImageBooks/default-book.jpg" class="img-fluid rounded" alt="No image" style="max-height: 200px; object-fit: contain;">
+                            }
+                        </div>
+                        <div class="col-md-7">
+                            <table class="table">
+                                <tr>
+                                    <th style="width: 30%">ID</th>
+                                    <td>@Model.Id</td>
+                                </tr>
+                                <tr>
+                                    <th>Tiêu đề</th>
+                                    <td>@Model.Title</td>
+                                </tr>
+                                <tr>
+                                    <th>Tác giả</th>
+                                    <td>@Model.Author</td>
+                                </tr>
+                                <tr>
+                                    <th>Giá</th>
+                                    <td class="text-danger fw-bold">@Model.Price.ToString("N0") VNĐ</td>
+                                </tr>
+                                <tr>
+                                    <th>Danh mục</th>
+                                    <td>
+                                        <span class="badge bg-info">@Model.Category?.CategoryName</span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Xác nhận xóa
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Hủy
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js"></script>
+}

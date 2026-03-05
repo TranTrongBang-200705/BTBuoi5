@@ -1,0 +1,73 @@
+﻿@model BTBuoi5.Models.Book
+
+@{
+    ViewData["Title"] = "Chi tiết sách";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">@ViewData["Title"]</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-5 text-center">
+                            @if (!string.IsNullOrEmpty(Model.Image))
+                            {
+                                <img src="~/Content/ImageBooks/@Model.Image" class="img-fluid rounded" alt="@Model.Title" style="max-height: 300px; object-fit: contain;">
+                            }
+                            else
+                            {
+                                <img src="~/Content/ImageBooks/default-book.jpg" class="img-fluid rounded" alt="No image" style="max-height: 300px; object-fit: contain;">
+                            }
+                        </div>
+                        <div class="col-md-7">
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th style="width: 30%">ID</th>
+                                    <td>@Model.Id</td>
+                                </tr>
+                                <tr>
+                                    <th>Tiêu đề</th>
+                                    <td>@Model.Title</td>
+                                </tr>
+                                <tr>
+                                    <th>Tác giả</th>
+                                    <td>@Model.Author</td>
+                                </tr>
+                                <tr>
+                                    <th>Giá</th>
+                                    <td class="text-danger fw-bold">@Model.Price.ToString("N0") VNĐ</td>
+                                </tr>
+                                <tr>
+                                    <th>Danh mục</th>
+                                    <td>
+                                        <span class="badge bg-info">@Model.Category?.CategoryName</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Mô tả</th>
+                                    <td>@(string.IsNullOrEmpty(Model.Description) ? "Chưa có mô tả" : Model.Description)</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                        <i class="fas fa-edit"></i> Sửa
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js"></script>
+}
